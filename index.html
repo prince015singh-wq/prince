@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prince Singh</title>
+<meta name="description" content="Prince Singh builds web dashboards with React and TypeScript, and computer vision experiments with Python.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a0e1f">
+<meta property="og:title" content="Prince Singh, developer">
+<meta property="og:description" content="Web dashboards in React and TypeScript, computer vision in Python.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff6a4d'/><path d='M11 25V7h6a5.500 5.500 0 0 1 0 11h-6' fill='none' stroke='%232a0e1f' stroke-width='4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--plum:#2a0e1f;--plum2:#3d172e;--bone:#fbeee6;--coral:#ff6a4d;--soft:#dcbfc4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--plum);color:var(--bone);font:17px/1.55 "Familjen Grotesk","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.500vw,52px)}
+h3{font-size:clamp(26px,3vw,36px)}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--coral);color:var(--plum);font-weight:700;text-decoration:none}
+.btn:hover{background:var(--bone)}
+
+/* First screen */
+header{position:relative;overflow:hidden;min-height:min(100svh,880px);display:flex;flex-direction:column}
+nav{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1240px;margin:auto;margin-block:0;padding:16px 0}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav div{display:flex;gap:clamp(16px,3vw,32px)}
+header{padding:0 max(5vw,16px)}
+.hero{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;width:100%;max-width:1240px;margin:0 auto}
+.say{align-self:center;padding-block:32px 72px;position:relative;z-index:2}
+h1{font-size:clamp(46px,7vw,92px);font-weight:700;line-height:.95}
+.say p{font-size:clamp(18px,1.700vw,21px);max-width:32ch;margin:24px 0 32px;color:var(--soft);text-wrap:balance}
+.stage{position:relative;align-self:end;display:flex;flex-direction:column;justify-content:end}
+#hand{display:block;width:100%;height:min(76svh,700px);overflow:visible}
+#ring{transform-origin:298px 540px;transition:opacity .5s,scale .6s cubic-bezier(.2,1.4,.4,1)}
+#ring.off{opacity:0;scale:.3}
+#spin{transform-origin:298px 540px;animation:spin 40s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+#air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.poses{position:absolute;z-index:3;left:0;right:0;bottom:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.poses button{font:inherit;font-size:16px;font-weight:500;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#5a2140;color:var(--bone);cursor:pointer}
+.poses button:hover{background:#74304f}
+.poses button[aria-pressed=true]{background:var(--bone);color:var(--plum)}
+
+/* Web projects */
+#work{background:var(--bone);color:var(--plum)}
+.job{display:grid;grid-template-columns:minmax(0,1.500fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(48px,6vw,88px)}
+.job:nth-of-type(even) .shot{order:2}
+.job:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.500fr)}
+.shot{display:block;border-radius:14px;overflow:hidden;background:var(--plum);box-shadow:0 24px 48px -20px #2a0e1f73}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:scale .5s}
+.shot img[src*=hr]{aspect-ratio:16/9}
+.shot:hover img{scale:1.03}
+.job p{margin:16px 0;max-width:46ch}
+.job .kit{font-weight:700}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.go:hover{text-decoration-color:var(--coral)}
+
+/* Python */
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.lab article{background:var(--plum2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.lab article>div:last-child{padding:24px clamp(20px,2.500vw,32px) 32px}
+.lab p{margin-top:12px;color:var(--soft);max-width:52ch}
+.pic{container-type:inline-size;height:260px;overflow:hidden;display:grid;place-items:center;background:#1b0713}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic svg{width:100%;height:100%}
+#ascii{margin:0;font:700 min(9px,1.6cqw)/1 "Courier New",monospace;color:var(--bone);white-space:pre;user-select:none}
+.lead{margin-top:16px;max-width:56ch;color:var(--soft)}
+
+/* Tools and closing */
+#tools{background:var(--coral);color:var(--plum)}
+dl{margin:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+dt{font-weight:700}
+dd{margin:8px 0 0;font-size:clamp(21px,2.200vw,28px);line-height:1.3;font-weight:500}
+#more ul{list-style:none;padding:0;margin-top:24px}
+#more li a{display:block;padding:16px 0;text-decoration-thickness:1px;text-underline-offset:5px}
+#more li span{display:block;color:var(--soft)}
+#more:not([hidden])+footer{padding-top:0}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}
+footer p{margin-top:16px;color:var(--soft);max-width:44ch}
+
+@media(max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:0}
+  .say{padding-block:24px 0}
+  .say p{margin:16px 0 20px;max-width:40ch}
+  #hand{height:min(58svh,500px)}
+  .poses{gap:5px}
+  .job,.job:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+  .job:nth-of-type(even) .shot{order:0}
+  .lab,dl{grid-template-columns:minmax(0,1fr)}
+  .pic{height:220px}
+}
+@media(max-width:480px){.poses button{font-size:14px;padding:0 10px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <canvas id="air" aria-hidden="true"></canvas>
+  <nav aria-label="Main">
+    <a href="#top"><b>Prince Singh</b></a>
+    <div><a href="#work">Work</a><a href="#python">Python</a><a href="https://github.com/prince015singh-wq">GitHub</a></div>
+  </nav>
+  <div class="hero">
+    <div class="say">
+      <h1>Prince Singh</h1>
+      <p>I build dashboards for the web, and Python programs that can see hands, faces and film.</p>
+      <a class="btn" href="#work">See my work</a>
+    </div>
+    <div class="stage">
+      <svg id="hand" viewBox="0 60 600 780" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A raised hand with its 21 tracking points marked, one colour per finger">
+        <g id="ring"><g id="spin" fill="none" stroke="#fbeee6" stroke-width="2"></g></g>
+        <g id="flesh"></g>
+      </svg>
+      <div class="poses" id="poses" role="group" aria-label="Change the hand gesture"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="work"><div class="in">
+  <h2>Web projects</h2>
+
+  <article class="job">
+    <a class="shot" href="https://github.com/prince015singh-wq/carbon-monitoring-"><img src="images/carbon.jpg" width="1440" height="900" alt="Carbon monitoring dashboard with campus emission figures and charts"></a>
+    <div>
+      <h3>Carbon Monitoring and Verification</h3>
+      <p>Tracks a campus's emissions from electricity, transport, water and waste, and converts each activity to CO₂e. Every record goes through verification, and an audit trail logs who changed what and why.</p>
+      <p class="kit">React, TypeScript, Tailwind CSS</p>
+      <a class="go" href="https://github.com/prince015singh-wq/carbon-monitoring-">View the carbon code</a>
+    </div>
+  </article>
+
+  <article class="job">
+    <a class="shot" href="https://github.com/prince015singh-wq/hr-dasbaord"><img src="images/hr.jpg" width="1280" height="720" loading="lazy" alt="HR dashboard page with headline figures and charts"></a>
+    <div>
+      <h3>HR Dashboard</h3>
+      <p>Fourteen pages covering headcount, attrition, hiring, diversity, salary, performance and attendance. Filter by department, hover for details, or load a new Excel file.</p>
+      <p class="kit">HTML, JavaScript, SVG charts, SheetJS</p>
+      <a class="go" href="https://github.com/prince015singh-wq/hr-dasbaord">View the HR code</a>
+    </div>
+  </article>
+
+  <article class="job">
+    <a class="shot" href="https://github.com/prince015singh-wq/edumind-ai"><img src="images/edumind.jpg" width="1440" height="900" loading="lazy" alt="EduMind AI landing page"></a>
+    <div>
+      <h3>EduMind AI</h3>
+      <p>The front end of a learning platform for students, with screens for doubts, syllabus questions, quizzes, study plans and progress. Sign-up and login run on Supabase.</p>
+      <p class="kit">React, TypeScript, Supabase, Vite</p>
+      <a class="go" href="https://github.com/prince015singh-wq/edumind-ai">View the EduMind code</a>
+    </div>
+  </article>
+</div></section>
+
+<section class="band" id="python"><div class="in">
+  <h2>Python and computer vision</h2>
+  <p class="lead">Desktop programs that work with a webcam, a photo or a video. They live on my own computer for now and are not on GitHub yet.</p>
+  <div class="lab">
+    <article>
+      <div class="pic"><svg id="portal" viewBox="0 0 560 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+      <div><h3>Hand Tracking</h3><p>Paint glowing lines in the air with one finger. Draw a full circle and a portal opens; show an open palm and a magic circle grows on it. Built with MediaPipe and OpenCV.</p></div>
+    </article>
+    <article>
+      <div class="pic"><img src="images/trailer.jpg" width="960" height="386" loading="lazy" alt="Frame from the generated birthday trailer"></div>
+      <div><h3>Birthday Trailer</h3><p>Renders a 3D flight through a tunnel of words into a spiral galaxy, with music, entirely from code. Uses NumPy, Pillow, OpenCV and FFmpeg.</p></div>
+    </article>
+    <article>
+      <div class="pic"><pre id="ascii" aria-hidden="true"></pre></div>
+      <div><h3>ASCII Video</h3><p>Plays a video as text characters, in black and white or full colour, with its own sound. Built with OpenCV and Pygame.</p></div>
+    </article>
+    <article>
+      <div class="pic"><svg viewBox="0 0 560 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M130 290c0-62 60-80 150-80s150 18 150 80z" fill="#ff6a4d"/>
+        <path d="M250 170h60v50c0 22-60 22-60 0z" fill="#c9705c"/>
+        <path d="M218 98c0-44 26-66 62-66s62 22 62 66c0 52-28 88-62 88s-62-36-62-88z" fill="#f0a084"/>
+        <path d="M210 104c-8-58 28-88 74-86 48 2 74 32 66 86-8-26-22-40-34-46-28 12-70 14-86 8-10 8-16 22-20 38z" fill="#5a2140"/>
+        <g fill="#2a0e1f"><circle cx="256" cy="108" r="5"/><circle cx="304" cy="108" r="5"/></g>
+        <path d="M262 146q18 13 36 0" fill="none" stroke="#2a0e1f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M188 40V12h28M372 40V12h-28M188 170v28h28M372 170v28h-28" fill="none" stroke="#78e678" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></div>
+      <div><h3>Age Guess</h3><p>Finds faces on the webcam or in a photo and estimates each person's age live, running two neural networks locally through OpenCV.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="tools"><div class="in">
+  <h2>What I work with</h2>
+  <dl>
+    <div><dt>Web</dt><dd>React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite</dd></div>
+    <div><dt>Python</dt><dd>OpenCV, MediaPipe, NumPy, Pillow, Pygame</dd></div>
+    <div><dt>Data and services</dt><dd>Power BI, Excel, Supabase, Git, GitHub</dd></div>
+  </dl>
+</div></section>
+
+<!-- New public repositories appear here by themselves -->
+<section class="band" id="more" hidden><div class="in"><h2>Newest on GitHub</h2><ul id="repos"></ul></div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <div><h2>See what I build next</h2><p>All my public code is on GitHub, where you can follow along or open an issue on any project.</p></div>
+  <a class="btn" href="https://github.com/prince015singh-wq">prince015singh-wq on GitHub</a>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- The hand: 21 points, same finger colours and gestures as hand tracking.py ---- */
+const WRIST = [300, 690];
+const FINGERS = {
+  Pinky:  {c:'#ff6e6e', w:54, up:[[430,440],[465,355],[484,302],[500,250]], down:[[430,440],[438,388],[430,440],[422,484]]},
+  Ring:   {c:'#e678e6', w:62, up:[[370,398],[388,280],[397,208],[405,143]], down:[[370,398],[376,338],[370,400],[366,452]]},
+  Middle: {c:'#50c8ff', w:64, up:[[300,380],[298,250],[297,170],[296,98]],  down:[[300,380],[302,316],[303,388],[304,444]]},
+  Index:  {c:'#78e678', w:62, up:[[225,400],[200,285],[188,215],[178,150]], down:[[225,400],[226,338],[234,404],[242,454]]},
+  Thumb:  {c:'#ffb450', w:66, up:[[215,625],[150,545],[100,470],[62,405]],  down:[[215,625],[172,556],[218,514],[292,508]]}
+};
+const POSES = {
+  'Open hand': ['Thumb','Index','Middle','Ring','Pinky'],
+  'Pointing': ['Index'],
+  'Peace': ['Index','Middle'],
+  'Rock on': ['Index','Pinky'],
+  'Fist': []
+};
+const raised = {}, goal = {};
+for (const f in FINGERS) raised[f] = goal[f] = 1;
+
+const line = p => 'M' + p.map(q => q.map(n => n.toFixed(1)).join(' ')).join('L');
+const stroke = (p, c, w) => `<path d="${line(p)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const PALM = [[225,412],[300,396],[370,410],[430,450],[402,610],[358,690],[244,690],[215,620]];
+
+function drawHand() {
+  let s = stroke([[300,690],[300,900]], '#ff6a4d', 150)
+    + stroke([[356,700],[356,900]], '#d94a35', 38)
+    + `<path d="${line(PALM)}Z" fill="#ff6a4d" stroke="#ff6a4d" stroke-width="62" stroke-linejoin="round"/>`
+    + `<path d="M446 470C440 590 410 660 366 710C392 630 400 560 446 470Z" fill="#d94a35" stroke="#d94a35" stroke-width="16" stroke-linejoin="round"/>`;
+  let bones = '', dots = '';
+  for (const f in FINGERS) {
+    const {c, w, up, down} = FINGERS[f], t = raised[f];
+    const p = up.map((q, i) => q.map((n, k) => down[i][k] + (n - down[i][k]) * t));
+    const skin = p.map(q => [q[0] + 4, q[1] + 3]);
+    // A folded finger lies on the palm, so it needs a visible edge
+    if (t < .98) s += stroke(skin.slice(1), '#b93a2a', w + 9);
+    s += stroke(skin, '#d94a35', w) + stroke(p.map(q => [q[0] - 3, q[1]]), '#ff6a4d', w - 8);
+    s += stroke(p, '#2a0e1f', 13) + stroke(p, c, 7);
+    dots += p.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="9.500" fill="${c}" stroke="#2a0e1f" stroke-width="4"/>`).join('');
+    bones += stroke([WRIST, p[0]], '#fbeee6', 4);
+  }
+  bones += stroke(['Index','Middle','Ring','Pinky'].map(f => FINGERS[f].up[0]), '#fbeee6', 4);
+  $('flesh').innerHTML = s + bones + dots + `<circle cx="300" cy="690" r="12" fill="#fbeee6" stroke="#2a0e1f" stroke-width="4"/>`;
+}
+
+let moving = false;
+function step() {
+  let busy = false;
+  for (const f in raised) {
+    const d = goal[f] - raised[f];
+    if (still || Math.abs(d) < .01) raised[f] = goal[f];
+    else { raised[f] += d * .16; busy = true; }
+  }
+  drawHand();
+  moving = busy;
+  if (busy) requestAnimationFrame(step);
+}
+function pose(name) {
+  for (const f in goal) goal[f] = POSES[name].includes(f) ? 1 : 0;
+  $('ring').classList.toggle('off', name !== 'Open hand');
+  for (const b of $('poses').children) b.setAttribute('aria-pressed', b.textContent === name);
+  if (!moving) { moving = true; step(); }
+}
+for (const name in POSES) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.id = 'pose-' + name.toLowerCase().replace(' ', '-');
+  b.textContent = name;
+  b.onclick = () => pose(name);
+  $('poses').append(b);
+}
+
+/* ---- Magic circle ---- */
+const circle = (x, y, r) => {
+  const at = (a, d) => [x + d * Math.cos(a), y + d * Math.sin(a)];
+  const tri = (n, turn) => line(Array.from({length: n}, (_, i) => at(turn + i * Math.PI * 2 / n, r * .84))) + 'Z';
+  const ticks = Array.from({length: 72}, (_, i) => line([at(i * Math.PI / 36, r * (i % 6 ? .94 : .89)), at(i * Math.PI / 36, r * .985)])).join('');
+  return `<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r * .84}"/><path d="${ticks}${tri(4, 0)}${tri(4, Math.PI / 4)}"/>`
+    + Array.from({length: 8}, (_, i) => { const p = at(i * Math.PI / 4, r * .84); return `<circle cx="${p[0]}" cy="${p[1]}" r="${r * .045}" fill="#2a0e1f"/>`; }).join('');
+};
+$('spin').innerHTML = circle(298, 540, 290);
+pose('Open hand');
+
+/* ---- Portal picture on the Hand Tracking card ---- */
+const COLOURS = ['#ffb450', '#78e678', '#50c8ff', '#e678e6', '#ff6e6e'];
+$('portal').innerHTML = `<g fill="none" stroke="#fbeee6" stroke-width="1.500">${circle(390, 130, 104)}</g>`
+  + COLOURS.map((c, i) => `<path d="M-10 ${190 + i * 9}C90 ${40 + i * 9} 170 ${270 + i * 7} 262 ${112 + i * 9}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`).join('');
+
+/* ---- ASCII eye, drawn with the characters from eye.py ---- */
+const CHARS = ' .:-=+*#%@';
+function eye(look) {
+  let out = '';
+  for (let y = 0; y < 28; y++) {
+    for (let x = 0; x < 100; x++) {
+      const u = (x - 49.5) / 44, v = (y - 13.5) / 11;
+      const lid = 1 - u * u;
+      let t = 0;
+      if (lid > 0 && Math.abs(v) < lid) {
+        const r = Math.hypot((u - look) * 4, v);
+        t = r < .3 ? 0 : r < .78 ? .45 + .4 * Math.abs(Math.sin(Math.atan2(v, (u - look) * 4) * 9)) : r < .88 ? .2 : .95 - .3 * Math.abs(u);
+        if (Math.hypot((u - look) * 4 + .28, v + .3) < .14) t = 1;
+      } else if (Math.abs(Math.abs(v) - Math.max(lid, 0)) < .16 && Math.abs(u) < 1.05) t = .55;
+      out += CHARS[Math.min(9, Math.floor(t * 10))];
+    }
+    out += '\n';
+  }
+  $('ascii').textContent = out;
+}
+eye(0);
+if (!still) setInterval(() => { if (!document.hidden) eye(Math.sin(Date.now() / 1400) * .3); }, 90);
+
+/* ---- Painting in the air with the pointer ---- */
+if (!still) {
+  const cv = $('air'), g = cv.getContext('2d'), top = $('top');
+  let trail = [], running = false, hue = 0;
+  const fit = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d;
+    g.setTransform(d, 0, 0, d, 0, 0);
+  };
+  const sizer = new ResizeObserver(fit);
+  sizer.observe(cv);
+  const paint = () => {
+    const now = performance.now();
+    trail = trail.filter(p => now - p.t < 1300);
+    g.clearRect(0, 0, cv.clientWidth, cv.clientHeight);
+    g.lineCap = 'round';
+    for (let i = 1; i < trail.length; i++) {
+      const a = trail[i - 1], b = trail[i], life = 1 - (now - b.t) / 1300;
+      g.globalAlpha = life;
+      g.strokeStyle = b.c;
+      g.lineWidth = 2 + 9 * life;
+      g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+    }
+    running = trail.length > 0;
+    if (running) requestAnimationFrame(paint);
+  };
+  top.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    const box = cv.getBoundingClientRect();
+    trail.push({x: e.clientX - box.left, y: e.clientY - box.top, t: performance.now(), c: COLOURS[Math.floor(hue++ / 14) % 5]});
+    if (!running) { running = true; requestAnimationFrame(paint); }
+  });
+}
+
+/* ---- New repositories, straight from GitHub ---- */
+const SHOWN = ['hr-dasbaord', 'carbon-monitoring-', 'edumind-ai'];
+fetch('https://api.github.com/users/prince015singh-wq/repos?sort=pushed&per_page=30')
+  .then(r => r.ok ? r.json() : [])
+  .then(list => {
+    // Empty repositories (size 0), forks and the projects above are left out
+    const fresh = list.filter(r => r.size > 0 && !r.fork && !SHOWN.includes(r.name)).slice(0, 6);
+    for (const r of fresh) {
+      const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span');
+      a.href = 'https://github.com/prince015singh-wq/' + encodeURIComponent(r.name);
+      b.textContent = r.name;
+      s.textContent = [r.description, r.language].filter(Boolean).join(' · ');
+      a.append(b, s); li.append(a); $('repos').append(li);
+    }
+    $('more').hidden = !fresh.length;
+  })
+  .catch(() => {});
+}
+</script>
+</body>
+</html>
